@@ -9,8 +9,8 @@ export default function ThemeToggle() {
   return (
     <button
       type="button"
-      aria-label="Đổi giao diện sáng/tối"
-      title="Đổi giao diện sáng/tối"
+      aria-label="Đổi giao diện sáng/tối · Toggle light/dark theme"
+      title="Đổi giao diện sáng/tối · Toggle light/dark theme"
       onClick={() => {
         const dark = document.documentElement.classList.toggle("dark");
         localStorage.setItem("theme", dark ? "dark" : "light");

@@ -118,7 +118,7 @@ export default function LabPage() {
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src={`/images/results/${c.id}.png`}
-                        alt={`Kết quả ${c.id}`}
+                        alt={`Kết quả / Result ${c.id}`}
                         loading="lazy"
                         className="h-64 w-full object-cover object-top transition hover:opacity-90"
                       />

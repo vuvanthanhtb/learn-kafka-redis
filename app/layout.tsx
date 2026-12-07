@@ -10,7 +10,7 @@ import T from "@/components/T";
 
 export const metadata: Metadata = {
   title: {
-    default: "Learn Kafka & Redis — học qua phòng lab thực hành",
+    default: "Learn Kafka & Redis — học qua phòng lab thực hành / a hands-on lab course",
     template: "%s · Learn Kafka & Redis",
   },
   description:

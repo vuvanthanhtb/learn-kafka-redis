@@ -1,8 +1,8 @@
 # learn-kafka-redis
 
-Khóa học **Kafka & Redis từ cơ bản đến thực chiến**, giao diện song ngữ Việt – Anh (mặc định tiếng Việt), xây dựng bằng **Next.js**. Mọi kết quả minh họa trong bài lấy từ phòng lab [kafka-redis-lab](https://github.com/vuvanthanhtb/kafka-redis-lab) (Spring Boot 4.1, Kafka 4.1 KRaft, Redis 7.4) và có hình ảnh chi tiết.
+Khóa học **Kafka & Redis từ cơ bản đến thực chiến**, song ngữ Việt – Anh (tiếng Việt là bản chính và mặc định), xây dựng bằng **Next.js**. Mọi kết quả minh họa trong bài lấy từ phòng lab [kafka-redis-lab](https://github.com/vuvanthanhtb/kafka-redis-lab) (Spring Boot 4.1, Kafka 4.1 KRaft, Redis 7.4) và có hình ảnh chi tiết.
 
-*A bilingual (Vietnamese-first / English UI) Kafka & Redis course built with Next.js. Every illustrated result comes from the kafka-redis-lab project and is shown with detailed images.*
+*A bilingual Kafka & Redis course (Vietnamese is the primary, default language; every lesson also has an English version) built with Next.js. Every illustrated result comes from the kafka-redis-lab project and is shown with detailed images.*
 
 ## Nội dung / Contents
 
@@ -23,7 +23,8 @@ Khóa học **Kafka & Redis từ cơ bản đến thực chiến**, giao diện 
   - `ui/*.png` — ảnh chụp Kafka UI (kafbat), RedisInsight và Swagger UI.
   - `diagrams/*.svg` — 19 sơ đồ khái niệm.
 - Trang **/lab** liệt kê toàn bộ case kèm ảnh kết quả và liên kết tới bài học tương ứng.
-- Theo dõi tiến độ (localStorage), chế độ sáng/tối, chuyển ngôn ngữ VI/EN.
+- Song ngữ đầy đủ: 27 bài tiếng Việt + 27 bản tiếng Anh, chuyển VI/EN ở góc trên.
+- Theo dõi tiến độ (localStorage), chế độ sáng/tối.
 
 ## Chạy dự án / Getting started
 
@@ -78,7 +79,7 @@ Mỗi bài là một file markdown có frontmatter `objectives`. Ảnh chỉ đ�
 ```
 ````
 
-**Song ngữ:** giao diện và tiêu đề đã có tiếng Anh. Nội dung bài học viết bằng tiếng Việt (giữ thuật ngữ tiếng Anh); thêm file `<lesson>.en.md` cạnh file gốc để có bản tiếng Anh.
+**Song ngữ / Bilingual:** tiếng Việt là bản chính (`<lesson>.md`); mỗi bài có bản tiếng Anh `<lesson>.en.md` cùng cấu trúc (cùng ảnh, cùng số mục, cùng đáp án quiz). Khi sửa bài, sửa bản tiếng Việt trước rồi cập nhật bản tiếng Anh. Nhãn ảnh (*Kết quả lab / Lab result*…) tự đổi theo ngôn ngữ. Ảnh kết quả giữ nguyên log tiếng Việt của lab; bản tiếng Anh giải thích nghĩa các dòng log đó.
 
 ## License
 

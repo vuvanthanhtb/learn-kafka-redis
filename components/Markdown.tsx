@@ -31,7 +31,14 @@ function isImageOnly(node: Element | undefined) {
   return kids.length > 0 && kids.every((c) => c.type === "element" && c.tagName === "img");
 }
 
-const components: Components = {
+const KIND = {
+  vi: { result: "Kết quả lab", ui: "Ảnh giao diện", diagram: "Sơ đồ", open: "Mở ảnh kích thước đầy đủ", quizErr: "Lỗi JSON quiz" },
+  en: { result: "Lab result", ui: "Screenshot", diagram: "Diagram", open: "Open full-size image", quizErr: "Quiz JSON error" },
+} as const;
+
+function makeComponents(lang: "vi" | "en"): Components {
+  const k = KIND[lang];
+  return {
   pre({ node, children, ...rest }) {
     const code = node?.children.find((c): c is Element => c.type === "element" && c.tagName === "code");
     const cls = (code?.properties?.className as string[] | undefined) ?? [];
@@ -40,7 +47,7 @@ const components: Components = {
       try {
         questions = JSON.parse(hastText(code));
       } catch (e) {
-        return <pre className="text-red-400">Lỗi JSON quiz: {String(e)}</pre>;
+        return <pre className="text-red-400">{k.quizErr}: {String(e)}</pre>;
       }
       return <Quiz questions={questions} />;
     }
@@ -63,10 +70,10 @@ const components: Components = {
   img({ src, alt, title }) {
     const href = typeof src === "string" ? src : undefined;
     const isUi = href?.includes("/images/ui/");
-    const kind = href?.includes("/images/results/") ? "Kết quả lab" : isUi ? "Ảnh giao diện" : "Sơ đồ";
+    const kind = href?.includes("/images/results/") ? k.result : isUi ? k.ui : k.diagram;
     return (
       <figure className="lesson-figure">
-        <a href={href} target="_blank" rel="noreferrer" title="Mở ảnh kích thước đầy đủ">
+        <a href={href} target="_blank" rel="noreferrer" title={k.open}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={href} alt={alt ?? ""} loading="lazy" className={isUi ? "shot" : undefined} />
         </a>
@@ -104,15 +111,18 @@ const components: Components = {
       </a>
     );
   },
-};
+  };
+}
 
-export default function Markdown({ source }: { source: string }) {
+const componentsByLang = { vi: makeComponents("vi"), en: makeComponents("en") };
+
+export default function Markdown({ source, lang = "vi" }: { source: string; lang?: "vi" | "en" }) {
   return (
     <div className="lesson">
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
         rehypePlugins={[[rehypeHighlight, { plainText: ["quiz", "text", "txt"] }]]}
-        components={components}
+        components={componentsByLang[lang]}
       >
         {source}
       </ReactMarkdown>

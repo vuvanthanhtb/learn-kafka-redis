@@ -162,13 +162,13 @@ export default async function LessonPage({ params }: { params: Promise<Params> }
               </div>
               <div className="i18n-en" lang="en">
                 <Objectives items={content.en.objectives} en />
-                <Markdown source={content.en.body} />
+                <Markdown source={content.en.body} lang="en" />
               </div>
             </>
           ) : (
             <>
               <p className="i18n-en mt-6 rounded-xl border border-sky-200 bg-sky-50 px-4 py-3 text-sm text-sky-800 dark:border-sky-900 dark:bg-sky-950/30 dark:text-sky-300">
-                🇻🇳 This lesson is currently written in Vietnamese. Technical terms are kept in English, and all demos and the interface are available in English.
+                🇻🇳 This lesson is currently written in Vietnamese. Technical terms are kept in English, and the interface is available in English.
               </p>
               <Objectives items={content.vi.objectives} />
               <Markdown source={content.vi.body} />
