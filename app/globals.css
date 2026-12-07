@@ -1,0 +1,156 @@
+/*
+ * learn-kafka-redis
+ * Copyright (c) 2026 Vũ Văn Thanh
+ * Licensed under the MIT License. See LICENSE file in the project root.
+ */
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+:root {
+  color-scheme: light;
+}
+.dark {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-slate-50 text-slate-800 antialiased dark:bg-slate-950 dark:text-slate-200;
+}
+
+/* ---------- Nội dung bài học ---------- */
+.lesson {
+  @apply text-[1.02rem] leading-7;
+}
+.lesson h2 {
+  @apply mt-12 mb-4 scroll-mt-24 border-b border-slate-200 pb-2 text-2xl font-bold text-slate-900 dark:border-slate-800 dark:text-white;
+}
+.lesson h3 {
+  @apply mt-8 mb-3 scroll-mt-24 text-xl font-semibold text-slate-900 dark:text-slate-100;
+}
+.lesson h4 {
+  @apply mt-6 mb-2 font-semibold text-slate-900 dark:text-slate-100;
+}
+.lesson p {
+  @apply my-4;
+}
+.lesson a {
+  @apply font-medium text-orange-600 underline decoration-orange-300 underline-offset-2 hover:decoration-orange-600 dark:text-orange-400;
+}
+.lesson ul {
+  @apply my-4 list-disc space-y-1.5 pl-6;
+}
+.lesson ol {
+  @apply my-4 list-decimal space-y-1.5 pl-6;
+}
+.lesson li > ul,
+.lesson li > ol {
+  @apply my-1.5;
+}
+.lesson strong {
+  @apply font-semibold text-slate-900 dark:text-white;
+}
+.lesson blockquote {
+  @apply my-6 rounded-r-xl border-l-4 border-amber-400 bg-amber-50 px-5 py-3 text-slate-700 dark:border-amber-500 dark:bg-amber-950/30 dark:text-slate-300;
+}
+.lesson blockquote p {
+  @apply my-2;
+}
+.lesson :not(pre) > code {
+  @apply rounded-md bg-slate-200/70 px-1.5 py-0.5 font-mono text-[0.88em] text-pink-700 dark:bg-slate-800 dark:text-pink-300;
+}
+.lesson pre {
+  @apply my-5 overflow-x-auto rounded-xl border border-slate-800 bg-slate-900 p-4 text-sm leading-6 text-slate-100 shadow-sm;
+}
+.lesson pre code {
+  @apply font-mono;
+}
+.lesson table {
+  @apply my-6 w-full border-collapse overflow-hidden rounded-lg text-sm;
+}
+.lesson thead {
+  @apply bg-slate-100 dark:bg-slate-800;
+}
+.lesson th {
+  @apply border border-slate-200 px-3 py-2 text-left font-semibold dark:border-slate-700;
+}
+.lesson td {
+  @apply border border-slate-200 px-3 py-2 dark:border-slate-700;
+}
+.lesson hr {
+  @apply my-10 border-slate-200 dark:border-slate-800;
+}
+.lesson .figure-group {
+  @apply my-6;
+}
+.lesson-figure {
+  @apply my-6;
+}
+.lesson-figure img {
+  @apply w-full rounded-xl border border-slate-200 shadow-sm transition hover:shadow-md dark:border-slate-700;
+}
+.lesson-figure img.shot {
+  @apply bg-white;
+}
+.lesson-figure figcaption {
+  @apply mt-2 text-center text-sm text-slate-500 dark:text-slate-400;
+}
+.lesson-figure .figure-kind {
+  @apply mr-2 rounded bg-slate-200 px-1.5 py-0.5 text-[10px] font-bold tracking-wider text-slate-600 uppercase dark:bg-slate-800 dark:text-slate-300;
+}
+
+/* ---------- highlight.js (theme tối gọn) ---------- */
+.hljs-comment,
+.hljs-quote {
+  color: #7f8ea3;
+  font-style: italic;
+}
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-built_in,
+.hljs-literal {
+  color: #c792ea;
+}
+.hljs-string,
+.hljs-attr,
+.hljs-template-tag {
+  color: #c3e88d;
+}
+.hljs-number,
+.hljs-symbol,
+.hljs-bullet {
+  color: #f78c6c;
+}
+.hljs-title,
+.hljs-title.function_,
+.hljs-section {
+  color: #82aaff;
+}
+.hljs-type,
+.hljs-title.class_,
+.hljs-class .hljs-title {
+  color: #ffcb6b;
+}
+.hljs-meta,
+.hljs-params {
+  color: #e2e8f0;
+}
+.hljs-variable,
+.hljs-property {
+  color: #f07178;
+}
+
+/* ---------- Song ngữ / Bilingual: Vietnamese first ---------- */
+html[data-lang="en"] .i18n-vi,
+html:not([data-lang="en"]) .i18n-en {
+  display: none !important;
+}
